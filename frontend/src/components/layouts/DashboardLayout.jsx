@@ -1,0 +1,15 @@
+import React, { useContext } from 'react'
+import NavBar from '../layouts/Navbar'
+import { UserContext } from '../../context/userContext'
+
+function DashboardLayout({children}) {
+  const {user} = useContext(UserContext);  
+  return (
+    <div>
+        <NavBar />
+        {user && <div>{children}</div>}
+    </div>
+  )
+}
+
+export default DashboardLayout
