@@ -53,12 +53,9 @@ const generateConceptExplanation = async (req, res) => {
 
     let rawText = response.response.candidates[0].content.parts[0].text;
 
-    let cleanedText = rawText
-      .replace(/```json\s*/i, "")
-      .replace(/```/g, "")
-      .trim();
+    const cleanedText = rawText.replace(/^```json\s*/, "").replace(/```$/, "").trim();
 
-    cleanedText = cleanedText.replace(/\*\*/g, "").replace(/#+\s*/g, "");
+    // cleanedText = cleanedText.replace(/\*\*/g, "").replace(/#+\s*/g, "");
 
     const data = JSON.parse(cleanedText);
 
